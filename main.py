@@ -47,6 +47,7 @@ def is_valid(puzzle, row, col, num):
 #                 return (row, col)
 #     return None
 
+# get the domain for cell(row)(col)
 def get_cell_domain(puzzle, row, col):
     valid_nums = []
 
@@ -56,10 +57,11 @@ def get_cell_domain(puzzle, row, col):
 
     return valid_nums
 
+# MRV heuristic: return the cell(row)(col) where the domain size is the smallest
 def pick_next_cell(puzzle):
     most_constrained_cell = None
     smallest_domain_size = 10
-
+ 
     for row in range(9):
         for col in range(9):
             if puzzle[row][col] == 0:
@@ -94,6 +96,7 @@ def solve_puzzle(puzzle):
     next_cell = pick_next_cell(puzzle)
 
     if next_cell is None:
+        print("*********************************************************")
         print("No more empty cells detected. Final board:")
         build_sudoku_board(puzzle)
         return True
