@@ -1,3 +1,5 @@
+import time
+
 def build_sudoku_board(puzzle):
     for row in range(9):
         if row % 3 == 0 and row != 0:
@@ -101,6 +103,9 @@ def solve_puzzle(puzzle):
 
     for num in get_cell_domain(puzzle, row, col):
         puzzle[row][col] = num
+        print("------------------------------------------------")
+        build_sudoku_board(puzzle)
+        time.sleep(0.5)
         if solve_puzzle(puzzle):
             return True
         else:
