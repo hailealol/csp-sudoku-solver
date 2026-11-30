@@ -37,12 +37,13 @@ def is_valid(puzzle, row, col, num):
                 return False
     return True
 
-def find_empty_cell(puzzle):
-    for row in range(9):
-        for col in range(9):
-            if puzzle[row][col] == 0:
-                return (row, col)
-    return None
+#### Used with DFS without MRV heuristic ####
+# def find_empty_cell(puzzle):
+#     for row in range(9):
+#         for col in range(9):
+#             if puzzle[row][col] == 0:
+#                 return (row, col)
+#     return None
 
 def get_cell_domain(puzzle, row, col):
     valid_nums = []
@@ -66,24 +67,44 @@ def pick_next_cell(puzzle):
                     most_constrained_cell = (row, col)
     return most_constrained_cell
 
-def solve_puzzle(puzzle):
-    empty_cell = find_empty_cell(puzzle)
+#### DFS without MRV heuristic ####
+# def solve_puzzle(puzzle):
+#     empty_cell = find_empty_cell(puzzle)
+# 
+#     if empty_cell is None:
+#         print("No more empty cells detected. Final board:")
+#         build_sudoku_board(puzzle)
+#         return True
+# 
+#     row = empty_cell[0]
+#     col = empty_cell[1]
+# 
+#     for num in range(1,10):
+#         if is_valid(puzzle, row, col, num):
+#             puzzle[row][col] = num
+#             if solve_puzzle(puzzle):
+#                 return True
+#             else:
+#                 puzzle[row][col] = 0
+#     return False
 
-    if empty_cell is None:
+def solve_puzzle(puzzle):
+    next_cell = pick_next_cell(puzzle)
+
+    if next_cell is None:
         print("No more empty cells detected. Final board:")
         build_sudoku_board(puzzle)
         return True
 
-    row = empty_cell[0]
-    col = empty_cell[1]
+    row = next_cell[0]
+    col = next_cell[1]
 
-    for num in range(1,10):
-        if is_valid(puzzle, row, col, num):
-            puzzle[row][col] = num
-            if solve_puzzle(puzzle):
-                return True
-            else:
-                puzzle[row][col] = 0
+    for num in get_cell_domain(puzzle, row, col):
+        puzzle[row][col] = num
+        if solve_puzzle(puzzle):
+            return True
+        else:
+            puzzle[row][col] = 0
     return False
 
 def main():
