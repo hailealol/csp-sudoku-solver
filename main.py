@@ -103,7 +103,7 @@ def solve_puzzle(puzzle):
 
     for num in get_cell_domain(puzzle, row, col):
         puzzle[row][col] = num
-        print("------------------------------------------------")
+        print("*********************************************************")
         build_sudoku_board(puzzle)
         time.sleep(0.5)
         if solve_puzzle(puzzle):
