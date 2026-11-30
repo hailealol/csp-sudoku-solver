@@ -37,6 +37,13 @@ def is_valid(puzzle, row, col, num):
                 return False
     return True
 
+def find_empty_cell(puzzle):
+    for row in range(9):
+        for col in range(9):
+            if puzzle[row][col] == 0:
+                return (row, col)
+    return None
+
 def main():
     print("Initial State:")
     puzzle = [
