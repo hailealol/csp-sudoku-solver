@@ -44,6 +44,26 @@ def find_empty_cell(puzzle):
                 return (row, col)
     return None
 
+def solve_puzzle(puzzle):
+    empty_cell = find_empty_cell(puzzle)
+
+    if empty_cell is None:
+        print("No more empty cells detected. Final board:")
+        build_sudoku_board(puzzle)
+        return True
+
+    row = empty_cell[0]
+    col = empty_cell[1]
+
+    for num in range(1,10):
+        if is_valid(puzzle, row, col, num):
+            puzzle[row][col] = num
+            if solve_puzzle(puzzle):
+                return True
+            else:
+                puzzle[row][col] = 0
+    return False
+
 def main():
     print("Initial State:")
     puzzle = [
@@ -59,6 +79,8 @@ def main():
     ]
 
     build_sudoku_board(puzzle)
+
+    solve_puzzle(puzzle)
 
     return 0
 
