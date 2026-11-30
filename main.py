@@ -44,6 +44,28 @@ def find_empty_cell(puzzle):
                 return (row, col)
     return None
 
+def get_cell_domain(puzzle, row, col):
+    valid_nums = []
+
+    for num in range(1, 10):
+        if is_valid(puzzle, row, col, num):
+            valid_nums.append(num)
+
+    return valid_nums
+
+def pick_next_cell(puzzle):
+    most_constrained_cell = None
+    smallest_domain_size = 10
+
+    for row in range(9):
+        for col in range(9):
+            if puzzle[row][col] == 0:
+                current_domain = len(get_cell_domain(puzzle, row, col))
+                if current_domain < smallest_domain_size:
+                    smallest_domain_size = current_domain
+                    most_constrained_cell = (row, col)
+    return most_constrained_cell
+
 def solve_puzzle(puzzle):
     empty_cell = find_empty_cell(puzzle)
 
