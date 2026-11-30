@@ -1,15 +1,41 @@
-def build_sudoku_board(array):
+def build_sudoku_board(puzzle):
     for row in range(9):
         if row % 3 == 0 and row != 0:
             print("—————————————————————")
         for col in range(9):
             if col % 3 == 0 and col != 0:
                 print("|", end=" ")
-            if array[row][col] == 0:
+            if puzzle[row][col] == 0:
                 print(".", end=" ")
             else:
-                print(array[row][col],end=" ")
+                print(puzzle[row][col],end=" ")
         print()
+
+def is_valid(puzzle, row, col, num):
+    if num < 1 or num > 9:
+        return False
+
+    if puzzle[row][col] != 0:
+        return False
+
+    # check row
+    for i in range(9):
+        if puzzle[row][i] == num:
+            return False
+
+    # check col
+    for i in range(9):
+        if puzzle[i][col] == num:
+            return False
+
+    # check 3x3
+    start_row = row - (row % 3)
+    start_col = col - (col % 3)
+    for i in range(start_row, start_row + 3):
+        for j in range(start_col, start_col + 3):
+           if puzzle[i][j] == num:
+                return False
+    return True
 
 def main():
     print("Initial State:")
@@ -24,7 +50,9 @@ def main():
         [0,0,0,0,0,8,0,7,0],
         [5,0,0,0,9,6,0,0,2]
     ]
+
     build_sudoku_board(puzzle)
+
     return 0
 
 if __name__ == '__main__':
