@@ -105,28 +105,35 @@ def solve_puzzle(puzzle):
     col = next_cell[1]
 
     for num in get_cell_domain(puzzle, row, col):
+        print("\033[H", end="")
         puzzle[row][col] = num
         print("*********************************************************")
+        print(f"Assigning {num} to the cell: ({row}, {col})\033[K")
         build_sudoku_board(puzzle)
-        time.sleep(0.5)
+        time.sleep(0.4)
         if solve_puzzle(puzzle):
             return True
         else:
+            print("\033[H", end="")
             puzzle[row][col] = 0
+            print("*********************************************************")
+            print(f"[Backtracking] Removing {num} from the cell: ({row}, {col})\033[K")
+            build_sudoku_board(puzzle)
+            time.sleep(0.4)
     return False
 
 def main():
     print("Initial State:")
     puzzle = [
-        [0,0,0,9,0,2,0,3,0],
-        [0,0,0,0,0,0,0,4,0],
-        [0,0,8,3,0,0,6,5,0],
-        [0,0,0,8,2,0,1,0,0],
-        [3,0,0,6,4,0,0,0,7],
-        [7,6,0,5,3,1,0,0,0],
-        [8,0,0,7,0,0,9,0,6],
-        [0,0,0,0,0,8,0,7,0],
-        [5,0,0,0,9,6,0,0,2]
+        [0,0,0,0,0,2,7,0,8],
+        [6,7,0,1,0,5,2,0,9],
+        [0,0,0,3,0,0,0,0,0],
+        [0,5,9,0,0,7,0,0,0],
+        [3,0,1,6,0,9,0,0,7],
+        [0,6,0,0,3,0,8,0,0],
+        [0,0,4,7,5,3,9,0,6],
+        [9,3,0,0,1,0,0,7,0],
+        [5,0,0,0,9,6,0,0,0]
     ]
 
     build_sudoku_board(puzzle)
