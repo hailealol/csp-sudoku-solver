@@ -72,8 +72,6 @@ def solve_puzzle(puzzle):
     if next_cell is None:
         # reposition terminal cursor to the top left corner to print the board states without continuous scrolling
         print("\033[H", end="")
-        # display current state and clear leftover characters from the terminal with \033[K
-        print("*************************************\033[K")
         print("No more empty cells. Final board:")
         build_sudoku_board(puzzle)
         return True
@@ -85,6 +83,7 @@ def solve_puzzle(puzzle):
     # visualize detected dead end before backtracking
     if len(domain) == 0:
         print("\033[H", end="")
+        # display current state and clear leftover characters from the terminal with \033[K
         print(f"Dead end found at cell: ({row+1}, {col+1})\033[K")
         print(f"Domain: {domain}\033[K")
         build_sudoku_board(puzzle)
@@ -97,7 +96,7 @@ def solve_puzzle(puzzle):
         print(f"Assigning {num} to the cell: ({row+1}, {col+1})\033[K")
         print(f"Domain: {domain}\033[K")
         build_sudoku_board(puzzle)
-        time.sleep(0.35)
+        time.sleep(0.4)
 
         # exit function once the original call returns true & backtrack if false is returned
         if solve_puzzle(puzzle):
@@ -108,7 +107,7 @@ def solve_puzzle(puzzle):
             print(f"[Backtracking] Removing {num} from the cell: ({row+1}, {col+1})\033[K")
             print(f"Domain: {domain}\033[K")
             build_sudoku_board(puzzle)
-            time.sleep(0.35)
+            time.sleep(0.4)
     return False
 
 def main():
