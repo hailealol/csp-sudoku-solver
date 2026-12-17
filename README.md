@@ -4,6 +4,7 @@ Sudoku solver modeled as a CSP. Built in Python using recursive backtracking and
 ## Project Overview
 The objective of this project is to solve a partially completed 9x9 Sudoku puzzle without violating the rules of Sudoku (aka satisfy the constraints). The program also provides visualization of the board states in the terminal to allow the user to observe how the puzzle is being searched through, such as variable assignments, remaining domain, dead ends, and backtracking.
 
+## Demo
 <img src="sudokuSolver.gif" alt="Sudoku Solver Demo" width="412">
 
 ## Program Structure
