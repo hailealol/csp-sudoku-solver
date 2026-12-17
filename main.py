@@ -74,6 +74,7 @@ def solve_puzzle(puzzle):
         print("\033[H", end="")
         print("No more empty cells. Final board:")
         build_sudoku_board(puzzle)
+        time.sleep(0.4)
         return True
 
     row = next_cell[0]
@@ -96,6 +97,7 @@ def solve_puzzle(puzzle):
         print(f"Assigning {num} to the cell: ({row+1}, {col+1})\033[K")
         print(f"Domain: {domain}\033[K")
         build_sudoku_board(puzzle)
+        # change how fast the board states print while assigning numbers
         time.sleep(0.4)
 
         # exit function once the original call returns true & backtrack if false is returned
@@ -107,6 +109,7 @@ def solve_puzzle(puzzle):
             print(f"[Backtracking] Removing {num} from the cell: ({row+1}, {col+1})\033[K")
             print(f"Domain: {domain}\033[K")
             build_sudoku_board(puzzle)
+            # change how fast the board states print while backtracking
             time.sleep(0.4)
     return False
 
